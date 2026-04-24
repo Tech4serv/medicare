@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Pharmacy USA | Online Prescription & OTC Medicines</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="https://img.icons8.com/color/96/000000/medical-bag.png">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body class="light-mode">
+    <!-- TFN Display -->
+    <div class="tfn-banner">
+        <div class="container">
+            <div class="tfn-content">
+                <i class="fas fa-phone-alt"></i>
+                <span>24/7 Toll-Free Number: <strong>1-800-MED-CARE (1-800-633-2273)</strong></span>
+                <div class="tfn-actions">
+                    <button id="theme-toggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                        <span>Dark Mode</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-pills"></i>
+                    <span>MediCare</span>
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#medicines" class="nav-link">Medicines</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#order" class="nav-link order-now-btn">Order Now</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Your Trusted <span class="highlight">US Pharmacy</span> Online</h1>
+                <p>FDA-approved medications delivered to your doorstep. Licensed pharmacists available 24/7. Serving all 50 states with fast, reliable service.</p>
+                <div class="hero-buttons">
+                    <a href="#medicines" class="btn btn-primary">Browse Medicines</a>
+                    <a href="#contact" class="btn btn-secondary">Free Consultation</a>
+                </div>
+                <div class="hero-features">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>FDA Approved</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-truck"></i>
+                        <span>Free 2-Day Shipping*</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-user-md"></i>
+                        <span>Licensed Pharmacists</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-prescription"></i>
+                        <span>Easy Prescription Transfer</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="US Pharmacy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Medicines Section -->
+    <section class="medicines" id="medicines">
+        <div class="container">
+            <h2 class="section-title">Our <span class="highlight">Medications</span></h2>
+            <p class="section-subtitle">Prescription and Over-the-counter medications with FDA approval</p>
+            
+            <div class="medicines-grid">
+                <div class="medicine-card">
+                    <div class="medicine-image">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Acetaminophen">
+                    </div>
+                    <div class="medicine-content">
+                        <span class="medicine-category">Pain Relief</span>
+                        <h3>Acetaminophen 500mg</h3>
+                        <p class="medicine-description">For temporary relief of minor aches and pains. Take 1-2 tablets every 4-6 hours.</p>
+                        <div class="medicine-price">
+                            <span class="price">$8.99</span>
+                            <span class="prescription-badge">OTC</span>
+                        </div>
+                        <div class="medicine-actions">
+                            <button class="btn btn-primary order-btn" data-medicine="Acetaminophen 500mg" data-price="8.99">
+                                <i class="fas fa-bolt"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card">
+                    <div class="medicine-image">
+                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Amoxicillin">
+                    </div>
+                    <div class="medicine-content">
+                        <span class="medicine-category">Antibiotic</span>
+                        <h3>Amoxicillin 500mg</h3>
+                        <p class="medicine-description">For bacterial infections. Prescription required. Complete full course as prescribed.</p>
+                        <div class="medicine-price">
+                            <span class="price">$24.99</span>
+                            <span class="prescription-badge">RX Required</span>
+                        </div>
+                        <div class="medicine-actions">
+                            <button class="btn btn-primary order-btn" data-medicine="Amoxicillin 500mg" data-price="24.99">
+                                <i class="fas fa-bolt"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card">
+                    <div class="medicine-image">
+                        <img src="https://images.unsplash.com/photo-1583418855867-19d5bc3dd7b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Vitamin D3">
+                    </div>
+                    <div class="medicine-content">
+                        <span class="medicine-category">Vitamin</span>
+                        <h3>Vitamin D3 5000 IU</h3>
+                        <p class="medicine-description">Supports bone health and immune function. Take 1 softgel daily with food.</p>
+                        <div class="medicine-price">
+                            <span class="price">$14.99</span>
+                            <span class="prescription-badge">OTC</span>
+                        </div>
+                        <div class="medicine-actions">
+                            <button class="btn btn-primary order-btn" data-medicine="Vitamin D3 5000 IU" data-price="14.99">
+                                <i class="fas fa-bolt"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="medicine-card">
+                    <div class="medicine-image">
+                        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Loratadine">
+                    </div>
+                    <div class="medicine-content">
+                        <span class="medicine-category">Allergy</span>
+                        <h3>Loratadine 10mg</h3>
+                        <p class="medicine-description">24-hour relief from allergy symptoms. Non-drowsy formula. Take 1 tablet daily.</p>
+                        <div class="medicine-price">
+                            <span class="price">$12.99</span>
+                            <span class="prescription-badge">OTC</span>
+                        </div>
+                        <div class="medicine-actions">
+                            <button class="btn btn-primary order-btn" data-medicine="Loratadine 10mg" data-price="12.99">
+                                <i class="fas fa-bolt"></i> Order Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="prescription-notice">
+                <i class="fas fa-exclamation-circle"></i>
+                <p><strong>Important:</strong> Prescription medications (RX) require a valid prescription from a US-licensed physician. We'll help you transfer your prescription.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our <span class="highlight">Services</span></h2>
+            <p class="section-subtitle">Comprehensive pharmacy services for all your healthcare needs</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                    </div>
+                    <h3>Prescription Fill</h3>
+                    <p>Fast, accurate prescription filling with our licensed pharmacists.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Free Delivery</h3>
+                    <p>Free 2-day shipping on all orders over $35. Overnight available.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock support from our pharmacy team.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-prescription"></i>
+                    </div>
+                    <h3>Prescription Transfer</h3>
+                    <p>Easy transfer from your current pharmacy to ours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">About <span class="highlight">MediCare Pharmacy USA</span></h2>
+                <p>Licensed in all 50 states, MediCare Pharmacy has been serving Americans with quality medications since 2010. We are a fully accredited online pharmacy with board-certified pharmacists.</p>
+                
+                <div class="about-stats">
+                    <div class="stat">
+                        <h3>500k+</h3>
+                        <p>Customers Served</p>
+                    </div>
+                    <div class="stat">
+                        <h3>50 States</h3>
+                        <p>Nationwide Service</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Pharmacy Support</p>
+                    </div>
+                    <div class="stat">
+                        <h3>100%</h3>
+                        <p>FDA Approved</p>
+                    </div>
+                </div>
+                
+                <div class="accreditations">
+                    <h3>Our Accreditations</h3>
+                    <div class="accreditation-logos">
+                        <div class="accreditation">
+                            <i class="fas fa-award"></i>
+                            <span>VIPPS Certified</span>
+                        </div>
+                        <div class="accreditation">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>NABP Verified</span>
+                        </div>
+                        <div class="accreditation">
+                            <i class="fas fa-check-circle"></i>
+                            <span>FDA Registered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Customer <span class="highlight">Reviews</span></h2>
+            <p class="section-subtitle">What our customers say about our service</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left"></i>
+                        <p>MediCare saved me during the pandemic when I couldn't leave home. Their delivery is fast and their pharmacists are knowledgeable.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer">
+                        <div>
+                            <h4>Michael Johnson</h4>
+                            <span>New York, NY</span>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left"></i>
+                        <p>As a senior on fixed income, their prices are affordable and they accept my Medicare Part D plan. Highly recommend!</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer">
+                        <div>
+                            <h4>Barbara Smith</h4>
+                            <span>Miami, FL</span>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <i class="fas fa-quote-left"></i>
+                        <p>Transferred all my family's prescriptions here. The process was seamless and now we get automatic refills delivered.</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Customer">
+                        <div>
+                            <h4>David Chen</h4>
+                            <span>Los Angeles, CA</span>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact <span class="highlight">Us</span></h2>
+            <p class="section-subtitle">Get in touch for prescriptions, consultations, or questions</p>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Our Pharmacy Details</h3>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Toll-Free Number</h4>
+                            <p>1-800-MED-CARE</p>
+                            <p>1-800-633-2273</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Headquarters</h4>
+                            <p>123 Healthcare Ave, Suite 100<br>New York, NY 10001</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Email Address</h4>
+                            <p>info@medicarepharmacyusa.com</p>
+                            <p>prescriptions@medicarepharmacyusa.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-content">
+                            <h4>Pharmacy Hours</h4>
+                            <p>Monday - Friday: 8:00 AM - 10:00 PM EST</p>
+                            <p>Saturday: 9:00 AM - 8:00 PM EST</p>
+                            <p>Sunday: 10:00 AM - 6:00 PM EST</p>
+                            <p>24/7 Emergency Line Available</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send us a Message</h3>
+                    <p>For prescription inquiries, consultations, or general questions.</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required placeholder="John">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <select id="state" name="state" required>
+                                <option value="">Select State</option>
+                                <option value="AL">Alabama</option>
+                                <option value="AK">Alaska</option>
+                                <option value="AZ">Arizona</option>
+                                <option value="AR">Arkansas</option>
+                                <option value="CA">California</option>
+                                <option value="CO">Colorado</option>
+                                <option value="CT">Connecticut</option>
+                                <option value="DE">Delaware</option>
+                                <option value="FL">Florida</option>
+                                <option value="GA">Georgia</option>
+                                <option value="HI">Hawaii</option>
+                                <option value="ID">Idaho</option>
+                                <option value="IL">Illinois</option>
+                                <option value="IN">Indiana</option>
+                                <option value="IA">Iowa</option>
+                                <option value="KS">Kansas</option>
+                                <option value="KY">Kentucky</option>
+                                <option value="LA">Louisiana</option>
+                                <option value="ME">Maine</option>
+                                <option value="MD">Maryland</option>
+                                <option value="MA">Massachusetts</option>
+                                <option value="MI">Michigan</option>
+                                <option value="MN">Minnesota</option>
+                                <option value="MS">Mississippi</option>
+                                <option value="MO">Missouri</option>
+                                <option value="MT">Montana</option>
+                                <option value="NE">Nebraska</option>
+                                <option value="NV">Nevada</option>
+                                <option value="NH">New Hampshire</option>
+                                <option value="NJ">New Jersey</option>
+                                <option value="NM">New Mexico</option>
+                                <option value="NY">New York</option>
+                                <option value="NC">North Carolina</option>
+                                <option value="ND">North Dakota</option>
+                                <option value="OH">Ohio</option>
+                                <option value="OK">Oklahoma</option>
+                                <option value="OR">Oregon</option>
+                                <option value="PA">Pennsylvania</option>
+                                <option value="RI">Rhode Island</option>
+                                <option value="SC">South Carolina</option>
+                                <option value="SD">South Dakota</option>
+                                <option value="TN">Tennessee</option>
+                                <option value="TX">Texas</option>
+                                <option value="UT">Utah</option>
+                                <option value="VT">Vermont</option>
+                                <option value="VA">Virginia</option>
+                                <option value="WA">Washington</option>
+                                <option value="WV">West Virginia</option>
+                                <option value="WI">Wisconsin</option>
+                                <option value="WY">Wyoming</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="messageType">Message Type *</label>
+                            <select id="messageType" name="messageType" required>
+                                <option value="">Select Type</option>
+                                <option value="prescription">Prescription Inquiry</option>
+                                <option value="consultation">Free Consultation</option>
+                                <option value="transfer">Prescription Transfer</option>
+                                <option value="general">General Question</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Please describe your inquiry..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" required>
+                                <span>I agree to the <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a></span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" id="contactSubmit">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                        
+                        <div id="contactFormMessage" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div class="order-modal hidden" id="order-modal">
+        <div class="order-modal-content">
+            <div class="order-header">
+                <h2><i class="fas fa-prescription-bottle-alt"></i> Order Medicine</h2>
+                <button class="close-order" id="close-order">&times;</button>
+            </div>
+            
+            <div class="order-body">
+                <div class="order-summary">
+                    <h3 id="order-medicine-name">Medicine Name</h3>
+                    <div class="order-price">$<span id="order-medicine-price">0.00</span></div>
+                </div>
+                
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="order-firstName">First Name *</label>
+                        <input type="text" id="order-firstName" name="firstName" required placeholder="John">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="order-lastName">Last Name *</label>
+                        <input type="text" id="order-lastName" name="lastName" required placeholder="Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="order-email">Email Address *</label>
+                        <input type="email" id="order-email" name="email" required placeholder="john.doe@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="order-phone">Phone Number *</label>
+                        <input type="tel" id="order-phone" name="phone" required placeholder="(555) 123-4567">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="order-address">Street Address *</label>
+                        <input type="text" id="order-address" name="address" required placeholder="123 Main Street">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="order-city">City *</label>
+                            <input type="text" id="order-city" name="city" required placeholder="New York">
+                        </div>
+                        <div class="form-group">
+                            <label for="order-state">State *</label>
+                            <select id="order-state" name="state" required>
+                                <option value="">Select State</option>
+                                <option value="AL">Alabama</option>
+                                <option value="AK">Alaska</option>
+                                <option value="AZ">Arizona</option>
+                                <option value="AR">Arkansas</option>
+                                <option value="CA">California</option>
+                                <option value="CO">Colorado</option>
+                                <option value="CT">Connecticut</option>
+                                <option value="DE">Delaware</option>
+                                <option value="FL">Florida</option>
+                                <option value="GA">Georgia</option>
+                                <option value="HI">Hawaii</option>
+                                <option value="ID">Idaho</option>
+                                <option value="IL">Illinois</option>
+                                <option value="IN">Indiana</option>
+                                <option value="IA">Iowa</option>
+                                <option value="KS">Kansas</option>
+                                <option value="KY">Kentucky</option>
+                                <option value="LA">Louisiana</option>
+                                <option value="ME">Maine</option>
+                                <option value="MD">Maryland</option>
+                                <option value="MA">Massachusetts</option>
+                                <option value="MI">Michigan</option>
+                                <option value="MN">Minnesota</option>
+                                <option value="MS">Mississippi</option>
+                                <option value="MO">Missouri</option>
+                                <option value="MT">Montana</option>
+                                <option value="NE">Nebraska</option>
+                                <option value="NV">Nevada</option>
+                                <option value="NH">New Hampshire</option>
+                                <option value="NJ">New Jersey</option>
+                                <option value="NM">New Mexico</option>
+                                <option value="NY">New York</option>
+                                <option value="NC">North Carolina</option>
+                                <option value="ND">North Dakota</option>
+                                <option value="OH">Ohio</option>
+                                <option value="OK">Oklahoma</option>
+                                <option value="OR">Oregon</option>
+                                <option value="PA">Pennsylvania</option>
+                                <option value="RI">Rhode Island</option>
+                                <option value="SC">South Carolina</option>
+                                <option value="SD">South Dakota</option>
+                                <option value="TN">Tennessee</option>
+                                <option value="TX">Texas</option>
+                                <option value="UT">Utah</option>
+                                <option value="VT">Vermont</option>
+                                <option value="VA">Virginia</option>
+                                <option value="WA">Washington</option>
+                                <option value="WV">West Virginia</option>
+                                <option value="WI">Wisconsin</option>
+                                <option value="WY">Wyoming</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="order-zip">ZIP Code *</label>
+                            <input type="text" id="order-zip" name="zip" required placeholder="10001">
+                        </div>
+                        <div class="form-group">
+                            <label for="order-quantity">Quantity *</label>
+                            <select id="order-quantity" name="quantity" required>
+                                <option value="1">1 Bottle/Pack</option>
+                                <option value="2">2 Bottles/Packs</option>
+                                <option value="3">3 Bottles/Packs</option>
+                                <option value="4">4 Bottles/Packs</option>
+                                <option value="5">5 Bottles/Packs</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="order-prescription">Prescription Upload (If Required)</label>
+                        <input type="file" id="order-prescription" name="prescription" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                        <small class="file-note">Upload prescription for RX medications (PDF, JPG, PNG, DOC up to 10MB)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="order-notes">Additional Notes</label>
+                        <textarea id="order-notes" name="notes" rows="3" placeholder="Any special instructions or notes..."></textarea>
+                    </div>
+                    
+                    <div class="order-total">
+                        <h4>Order Total</h4>
+                        <div class="total-breakdown">
+                            <div class="total-row">
+                                <span>Medicine:</span>
+                                <span>$<span id="order-subtotal">0.00</span></span>
+                            </div>
+                            <div class="total-row">
+                                <span>Shipping:</span>
+                                <span>$5.99</span>
+                            </div>
+                            <div class="total-row">
+                                <span>Tax (estimated):</span>
+                                <span>$<span id="order-tax">0.00</span></span>
+                            </div>
+                            <div class="total-row grand-total">
+                                <span>Total:</span>
+                                <span>$<span id="order-grand-total">5.99</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="order-agreement">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="order-agree" required>
+                            <span>I confirm that I have read and agree to the <a href="#">Terms of Service</a>, <a href="#">Privacy Policy</a>, and <a href="#">HIPAA Authorization</a>. I understand that prescription medications require a valid prescription.</span>
+                        </label>
+                    </div>
+                    
+                    <div class="order-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-order">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="submit-order">
+                            <i class="fas fa-check-circle"></i> Place Order
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div class="success-modal hidden" id="success-modal">
+        <div class="success-modal-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Request Submitted!</h2>
+            <p>Thank you for your order request. Your order ID is <strong>#MC-<span id="order-id">78342</span></strong>.</p>
+            <p>Our pharmacy team will review your request and contact you within 24 hours for prescription verification (if required) and payment details.</p>
+            <p class="success-note"><i class="fas fa-clock"></i> For immediate assistance, call: 1-800-633-2273</p>
+            <div class="success-actions">
+                <button class="btn btn-primary" id="close-success">Continue Browsing</button>
+                <a href="#contact" class="btn btn-secondary">Contact Support</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="#" class="logo">
+                        <i class="fas fa-pills"></i>
+                        <span>MediCare</span>
+                    </a>
+                    <p>Licensed pharmacy serving all 50 states. FDA-approved medications with licensed pharmacist oversight.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#medicines">Medicines</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="#medicines">Prescription Medications</a></li>
+                        <li><a href="#medicines">OTC Products</a></li>
+                        <li><a href="#services">Prescription Transfer</a></li>
+                        <li><a href="#contact">Medication Therapy Management</a></li>
+                        <li><a href="#contact">Insurance Billing</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal & Compliance</h3>
+                    <ul>
+                        <li><a href="#">Privacy Policy (HIPAA)</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Prescription Policy</a></li>
+                        <li><a href="#">Refund Policy</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Accessibility Statement</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="compliance-info">
+                    <p><i class="fas fa-shield-alt"></i> <strong>Licensed Pharmacy:</strong> NABP # 1234567 | DEA # AB1234567</p>
+                    <p><i class="fas fa-check-circle"></i> <strong>Accredited:</strong> VIPPS Certified | LegitScript Approved</p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a> | 
+                    <a href="#">Terms of Service</a> | 
+                    <a href="#">HIPAA Compliance</a> | 
+                    <a href="#">Accessibility</a>
+                </div>
+                
+                <p>&copy; 2023 MediCare Pharmacy USA. All rights reserved.</p>
+                <p class="disclaimer">*Prescription required for prescription medications. Medications dispensed by licensed pharmacists. This is not an emergency service. In case of emergency, call 911 or go to the nearest emergency room.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
